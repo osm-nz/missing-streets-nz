@@ -2,7 +2,7 @@ name: Request Export
 
 on:
   schedule:
-    - cron: "6 16 * * 3" # at 04:06am on Wednesday NZST
+    - cron: '6 16 * * 3' # at 04:06am on Wednesday NZST
   workflow_dispatch:
 
 jobs:
@@ -11,18 +11,19 @@ jobs:
 
     steps:
       - name: ⏬ Checkout code
-        uses: actions/checkout@v3
+        uses: actions/checkout@v7
 
       - name: 🔢 Use Node.js
-        uses: actions/setup-node@v3
+        uses: actions/setup-node@v6
         with:
-          node-version: 25.x
+          node-version: 26.x
 
       - name: ⏬ Install
         run: |
-          yarn
+          npm ci
 
-      - name: 0. Request to generate an export from the source dataset
-        run: npm start "*" requestExport
+      - name: 🥝 Request LINZ to generate an export
+        run: |
+          npm run request-export
         env:
-          REACT_APP_LDS_KEY: ${{ secrets.REACT_APP_LDS_KEY }}
+          LINZ_API_KEY: ${{ secrets.LINZ_API_KEY }}
